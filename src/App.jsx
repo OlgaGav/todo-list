@@ -5,11 +5,11 @@ import Logon from "@/features/Logon";
 import { useAuth } from "@/contexts/AuthContext.jsx";
 
 function App() {
-  const { isAuthenticated, token } = useAuth();
+  const { isAuthenticated } = useAuth();
   return (
     <div>
       <Header />
-      {isAuthenticated ? <TodosPage token={token} /> : <Logon />}
+      {isAuthenticated ? <TodosPage /> : <Logon />}
     </div>
   );
 }

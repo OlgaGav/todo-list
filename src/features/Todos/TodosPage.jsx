@@ -10,8 +10,9 @@ import {
   initialTodoState,
   todoReducer,
 } from "@/reducers/todoReducer";
+import { useAuth } from "@/contexts/AuthContext.jsx";
 
-function TodosPage({ token }) {
+function TodosPage() {
   const [state, dispatch] = useReducer(todoReducer, initialTodoState);
   const {
     todoList,
@@ -23,6 +24,7 @@ function TodosPage({ token }) {
     filterError,
     dataVersion,
   } = state;
+  const { token } = useAuth();
   const debouncedFilterTerm = useDebounce(filterTerm, 300);
 
   useEffect(() => {
