@@ -37,3 +37,28 @@ body {
     font-size: 0.9rem;
     margin-top: 0.5rem;
 }
+
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: #333;
+  color: white;
+}
+
+.header-auth {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-auth button {
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.error {
+  color: red;
+  margin: 0;
+}
