@@ -34,7 +34,7 @@ function Logoff() {
 
       {error && <p role="alert">{error}</p>}
 
-      <button onClick={handleLogoff} disable={isLoggingOff}>
+      <button onClick={handleLogoff} disabled={isLoggingOff}>
         {isLoggingOff ? "Logging of ..." : "Log off"}
       </button>
     </div>

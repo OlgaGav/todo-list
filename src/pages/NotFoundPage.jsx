@@ -6,7 +6,7 @@ export default function NotFound() {
     <section>
       <h2>404: Not Found</h2>
       <p>No route mathes {pathname}</p>  
-      <Link to="/todo">Go to Todos</Link>    
+      <Link to="/todos">Go to Todos</Link>    
     </section>
   );
 }
