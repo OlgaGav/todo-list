@@ -6,7 +6,7 @@ function TodoList({
   onCompleteTodo,
   onUpdateTodo,
   dataVersion,
-  statusFilter, // Add this prop
+  statusFilter, 
 }) {
   const filteredTodoList = useMemo(() => {
     let filteredTodos;

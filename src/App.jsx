@@ -35,7 +35,7 @@ function App() {
           }
         />
         <Route path="*" element={<NotFoundPage />} />
-        <Route path="/logoff" element={<Logoff />} />
+        <Route path="/logout" element={<Logoff />} />
       </Routes>
     </>
   );
