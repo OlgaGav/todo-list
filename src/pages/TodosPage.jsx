@@ -1,6 +1,6 @@
 import { useEffect, useReducer } from "react";
-import TodoList from "./TodoList/TodoList.jsx";
-import TodoForm from "./TodoForm.jsx";
+import TodoList from "../features/Todos/TodoList/TodoList.jsx";
+import TodoForm from "../features/Todos/TodoForm.jsx";
 import { isValidTodoTitle } from "@/utils/todoValidation";
 import SortBy from "@/shared/SortBy.jsx";
 import useDebounce from "@/utils/useDebounce.js";
