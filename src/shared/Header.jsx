@@ -7,12 +7,12 @@ function Header() {
 
   return (
     <header className="top-header">
-      <Navigation />
       <h3>Todo List</h3>
+      <Navigation />
       {isAuthenticated && (
         <div className="header-auth">
           <span>{email}</span>
-          <Link to="/logout">Log off</Link>
+          <Link to="/logoff">Log off</Link>
         </div>
       )}
     </header>

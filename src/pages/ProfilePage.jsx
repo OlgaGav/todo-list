@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useAuth } from "./../contexts/AuthContext";
 
 function ProfilePage() {
-  const { token } = useAuth();
+  const { token, email } = useAuth();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [todoStats, setTodoStats] = useState(null);
@@ -37,8 +37,9 @@ function ProfilePage() {
         const total = todos.tasks.length;
         const completed = todos.tasks.filter((todo) => todo.isCompleted).length;
         const active = total - completed;
+        const completionPercent = total ? Math.round((completed / total) * 100) : 0;
 
-        setTodoStats({ total, completed, active });
+        setTodoStats({ total, completed, active, completionPercent });
       } catch (err) {
         setError(`Error loading statistics: ${err.message}`);
       } finally {
@@ -52,17 +53,24 @@ function ProfilePage() {
   return (
     <div>
       <h1>Profile page</h1>
-      {error && <p role='alert'>{ error }</p>}
+
+      <section>
+        <h2>Account</h2>
+        <p>Email: {email}</p>
+      </section>
+
+      {error && <p role="alert">{error}</p>}
       {loading ? (
         <p>loading ...</p>
-      ) : todoStats? (
+      ) : todoStats ? (
         <>
           <h2>Todos:</h2>
           <p>Total todos: {todoStats.total}</p>
           <p>Active todos: {todoStats.active}</p>
-          <p>Compelted todos: {todoStats.completed}</p>
+          <p>Completed todos: {todoStats.completed}</p>
+          <p>Completion: {todoStats.completionPercent}%</p>
         </>
-      ): null}
+      ) : null}
     </div>
   );
 }

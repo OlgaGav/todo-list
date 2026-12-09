@@ -34,8 +34,8 @@ function App() {
             </RequireAuth>
           }
         />
+        <Route path="/logoff" element={<Logoff />} />
         <Route path="*" element={<NotFoundPage />} />
-        <Route path="/logout" element={<Logoff />} />
       </Routes>
     </>
   );
