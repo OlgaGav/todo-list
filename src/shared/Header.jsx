@@ -1,15 +1,18 @@
-import { useAuth } from "@/contexts/AuthContext.jsx";
+import { useAuth } from "./../contexts/AuthContext";
+import Navigation from "./Navigation";
+import { Link } from "react-router";
 
 function Header() {
-  const { email, isAuthenticated, logout } = useAuth();
+  const { email, isAuthenticated } = useAuth();
 
   return (
     <header className="top-header">
       <h3>Todo List</h3>
+      <Navigation />
       {isAuthenticated && (
         <div className="header-auth">
           <span>{email}</span>
-          <button onClick={logout}>Log off</button>
+          <Link to="/logoff">Log off</Link>
         </div>
       )}
     </header>
