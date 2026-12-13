@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router";
-import { useAuth } from "../contexts/AuthContext";
+import { useAuth } from "@/contexts/AuthContext";
+import styles from "./style.module.css";
 
 function LoginPage() {
   const { login, isAuthenticated } = useAuth();
@@ -40,30 +41,32 @@ function LoginPage() {
   }
 
   return (
-    <div>
-      <h1>Login Page</h1>
-
-      <form onSubmit={handleSubmit} className="login-form">
-        {authError && <p className="error-message">{authError}</p>}
-        <label htmlFor="email">email</label>
-        <input
-          id="email"
-          value={email}
-          required
-          onChange={(event) => setEmail(event.target.value)}
-        ></input>
-        <label htmlFor="password">password</label>
-        <input
-          id="password"
-          value={password}
-          type="password"
-          required
-          onChange={(event) => setPassword(event.target.value)}
-        ></input>
-        <button type="submit" disabled={isLoggingOn}>
-          {isLoggingOn ? "Logging in..." : "Log On"}
-        </button>
-      </form>
+    <div className={styles.page}>
+      
+      <div className={styles.card}>
+        <h1>Login Page</h1>
+        <form onSubmit={handleSubmit} className={styles.loginForm}>
+          {authError && <p className={styles.errorMessage}>{authError}</p>}
+          <label htmlFor="email">email</label>
+          <input
+            id="email"
+            value={email}
+            required
+            onChange={(event) => setEmail(event.target.value)}
+          ></input>
+          <label htmlFor="password">password</label>
+          <input
+            id="password"
+            value={password}
+            type="password"
+            required
+            onChange={(event) => setPassword(event.target.value)}
+          ></input>
+          <button type="submit" disabled={isLoggingOn}>
+            {isLoggingOn ? "Logging in..." : "Log On"}
+          </button>
+        </form>
+      </div>
     </div>
   );
 }

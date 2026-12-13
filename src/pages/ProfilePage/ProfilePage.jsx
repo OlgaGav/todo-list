@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { useAuth } from "./../contexts/AuthContext";
+import { useAuth } from "../../contexts/AuthContext";
+import styles from "./style.module.css";
 
 function ProfilePage() {
   const { token, email } = useAuth();
@@ -37,7 +38,9 @@ function ProfilePage() {
         const total = todos.tasks.length;
         const completed = todos.tasks.filter((todo) => todo.isCompleted).length;
         const active = total - completed;
-        const completionPercent = total ? Math.round((completed / total) * 100) : 0;
+        const completionPercent = total
+          ? Math.round((completed / total) * 100)
+          : 0;
 
         setTodoStats({ total, completed, active, completionPercent });
       } catch (err) {
@@ -51,27 +54,28 @@ function ProfilePage() {
   }, [token]);
 
   return (
-    <div>
+    <section>
       <h1>Profile page</h1>
-
-      <section>
-        <h2>Account</h2>
-        <p>Email: {email}</p>
-      </section>
-
       {error && <p role="alert">{error}</p>}
-      {loading ? (
-        <p>loading ...</p>
-      ) : todoStats ? (
-        <>
-          <h2>Todos:</h2>
-          <p>Total todos: {todoStats.total}</p>
-          <p>Active todos: {todoStats.active}</p>
-          <p>Completed todos: {todoStats.completed}</p>
-          <p>Completion: {todoStats.completionPercent}%</p>
-        </>
-      ) : null}
-    </div>
+      <div className={styles.grid}>
+        <section className={styles.card}>
+          <h2>Account</h2>
+          <p>Email: {email}</p>
+        </section>
+
+        {loading ? (
+          <p>loading ...</p>
+        ) : todoStats ? (
+          <div className={styles.card}>
+            <h2>Todos:</h2>
+            <p>Total todos: {todoStats.total}</p>
+            <p>Active todos: {todoStats.active}</p>
+            <p>Completed todos: {todoStats.completed}</p>
+            <p>Completion: {todoStats.completionPercent}%</p>
+          </div>
+        ) : null}
+      </div>
+    </section>
   );
 }
 

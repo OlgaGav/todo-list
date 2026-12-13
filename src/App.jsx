@@ -1,18 +1,18 @@
 import "@/App.css";
 import { Routes, Route } from "react-router";
-import HomePage from "./pages/HomePage";
-import AboutPage from "./pages/AboutPage";
-import LoginPage from "./pages/LoginPage";
-import TodosPage from "./pages/TodosPage";
-import ProfilePage from "./pages/ProfilePage";
-import NotFoundPage from "./pages/NotFoundPage";
-import RequireAuth from "./components/RequireAuth";
-import Logoff from "./features/Logoff";
-import Header from "./shared/Header";
+import HomePage from "@/pages/HomePage";
+import AboutPage from "@/pages/AboutPage";
+import LoginPage from "@/pages/LoginPage";
+import TodosPage from "@/pages/TodosPage";
+import ProfilePage from "@/pages/ProfilePage";
+import NotFoundPage from "@/pages/NotFoundPage";
+import RequireAuth from "@/components/RequireAuth";
+import Logoff from "@/features/Logoff";
+import Header from "@/shared/Header";
 
 function App() {
   return (
-    <>
+    <div>
       <Header />
       <Routes>
         <Route path="/" element={<HomePage />} />
@@ -37,7 +37,7 @@ function App() {
         <Route path="/logoff" element={<Logoff />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
-    </>
+    </div>
   );
 }
 

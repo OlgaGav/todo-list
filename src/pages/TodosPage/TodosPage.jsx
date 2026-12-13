@@ -1,8 +1,9 @@
 import { useEffect, useReducer } from "react";
-import TodoList from "../features/Todos/TodoList/TodoList.jsx";
-import TodoForm from "../features/Todos/TodoForm.jsx";
+import TodoList from "../../features/Todos/TodoList/TodoList.jsx";
+import TodoForm from "../../features/Todos/TodoForm.jsx";
 import { isValidTodoTitle } from "@/utils/todoValidation";
 import SortBy from "@/shared/SortBy.jsx";
+import SortDirection from "@/shared/SortDirection.jsx";
 import useDebounce from "@/utils/useDebounce.js";
 import FilterInput from "@/shared/FilterInput.jsx";
 import {
@@ -12,7 +13,8 @@ import {
 } from "@/reducers/todoReducer";
 import { useAuth } from "@/contexts/AuthContext.jsx";
 import { useSearchParams } from "react-router";
-import StatusFilter from "../shared/StatusFilter";
+import StatusFilter from "../../shared/StatusFilter.jsx";
+import styles from "./style.module.css";
 
 function TodosPage() {
   const { token } = useAuth();
@@ -235,7 +237,7 @@ function TodosPage() {
   return (
     <div>
       {error && (
-        <div className="error-message">
+        <div className={styles.errorMessage}>
           <p>{error}</p>
           <button onClick={handleClearError}>Clear Error</button>
         </div>
@@ -252,37 +254,45 @@ function TodosPage() {
         </div>
       )}
       {isTodoListLoading && <p>Loading todos…</p>}
-
-      <SortBy
-        sortBy={sortBy}
-        sortDirection={sortDirection}
-        onSortByChange={handleSortByChange}
-        onSortDirectionChange={handleSortDirectionChange}
-      />
-      <StatusFilter />
-      <FilterInput
-        filterTerm={filterTerm}
-        onFilterChange={handleFilterChange}
-      />
-      <TodoForm onAddTodo={addTodo} />
-      <TodoList
-        todoList={todoList}
-        onCompleteTodo={completeTodo}
-        onUpdateTodo={updateTodo}
-        dataVersion={dataVersion}
-        statusFilter={statusFilter}
-      />
-
-      <div>
+      <div className={styles.topBar}>
+        <SortBy sortBy={sortBy} onSortByChange={handleSortByChange} />
+        <SortDirection
+          sortDirection={sortDirection}
+          onSortDirectionChange={handleSortDirectionChange}
+        />
+        <StatusFilter />
+        <FilterInput
+          filterTerm={filterTerm}
+          onFilterChange={handleFilterChange}
+        />
+      </div>
+      <div className={styles.addTodo}>
+        <TodoForm onAddTodo={addTodo} />
+      </div>
+      <div className={styles.todoList}>
+        <TodoList
+          todoList={todoList}
+          onCompleteTodo={completeTodo}
+          onUpdateTodo={updateTodo}
+          dataVersion={dataVersion}
+          statusFilter={statusFilter}
+        />
+      </div>
+      <div className={styles.pageNavigation}>
         <button
           type="button"
+          className={styles.buttonNavigation}
           onClick={() => handlePageChange(page - 1)}
           disabled={page === 0}
         >
           Previous
         </button>
         <span>Page {page + 1}</span>
-        <button type="button" onClick={() => handlePageChange(page + 1)}>
+        <button
+          type="button"
+          className={styles.buttonNavigation}
+          onClick={() => handlePageChange(page + 1)}
+        >
           Next
         </button>
       </div>
