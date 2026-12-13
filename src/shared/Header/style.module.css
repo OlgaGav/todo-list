@@ -1,0 +1,25 @@
+.topHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+}
+
+.headerAuth {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.headerAuth button {
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+/* media at 800 px */
+@media (max-width: 800px) {
+  .topHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

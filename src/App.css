@@ -1,0 +1,50 @@
+:root {
+  --color-primary: #492b7c;
+  --color-primary-dark: #301551;
+  --color-accent: #ed8a0a;
+  --color-highlight: #f6d912;
+  --color-highlight-light: #fff29c;
+  --bg-dark: #ff7e5f;
+  --bg-light: #fcede1;
+  --error: #c0392b;
+  --font-main: "Poppins", sans-serif;
+  --text-color: #333;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-dark);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 2rem;
+  color: var(--color-primary-dark);
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin: 1rem 0 1rem;
+  color: var(--color-primary-dark);
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin: 1rem 0 0.5rem;
+  color: var(--color-primary);
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-color);
+}
+
+ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}

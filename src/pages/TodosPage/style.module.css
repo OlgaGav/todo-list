@@ -1,0 +1,90 @@
+.errorMessage {
+  color: red;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.pageNavigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 1rem;
+  gap: 1rem;
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 3rem 1rem 3rem;
+}
+
+.topBar > div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.buttonNavigation {
+  padding: 0.5rem 1rem;
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  min-width: 130px;
+}
+
+.addTodo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 3rem 1rem 3rem;
+}
+
+.addTodo > form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.addTodo > form > button {
+  min-width: 150px;
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+}
+
+.todoList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0 3rem 2rem 3rem;
+}
+
+.todoList > ul {
+  display: flex;
+  flex-direction: column;
+    gap: 0.5rem;
+}
+ 
+.todoList > ul > li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+  border: 1px solid var(--color-primary);
+  border-radius: 4px;
+  background-color: var(--bg-light);
+}
+
+/* media at 1200 px */
+@media (max-width: 1200px) {
+  .topBar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

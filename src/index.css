@@ -1,62 +1,35 @@
-body {
-    font-family: 'Arial', sans-serif;
-    background-color: #f4f4f4;
-    margin: 3rem;
-    padding: 0;
+/* reset css */
 
-}
-
-.login-form{
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-    max-width: 400px;
-    border: 1px solid #ccc;
-    padding: 2rem;
-    border-radius: 8px;
-}
-
-.login-form input{
-    padding: 0.5rem;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-}
-
-.login-form button{
-    padding: 0.5rem;
-    background-color: teal;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    margin-top: 1rem;
-}
-
-.error-message{
-    color: red;
-    font-size: 0.9rem;
-    margin-top: 0.5rem;
-}
-
-.top-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem;
-}
-
-.header-auth {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.header-auth button {
-  padding: 6px 12px;
-  cursor: pointer;
-}
-
-.error {
-  color: red;
+* {
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  line-height: 1.5;
+  font-family: sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-size: 100%;
+}
+
+input, select, option, optgroup, textarea, button,
+pre, code {
+  font-size: 100%;
+  font-family: inherit;
+}
+
+ol, ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
 }
