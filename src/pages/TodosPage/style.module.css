@@ -1,9 +1,4 @@
-.errorMessage {
-  color: red;
-  font-size: 0.9rem;
-  margin-top: 0.5rem;
-}
-
+/* Styles for the page navigation */
 .pageNavigation {
   display: flex;
   justify-content: center;
@@ -12,6 +7,29 @@
   gap: 1rem;
 }
 
+.buttonNavigation {
+  padding: 0.5rem 1rem;
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  min-width: 130px;
+}
+
+.buttonNavigation:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.buttonNavigation:disabled {
+  background-color: var(--bg-dark);
+  border: var(--color-primary-dark);
+  border-radius: 4px;
+  cursor: not-allowed;
+  min-width: 130px;
+}
+
+/* Styles for the top bar */
 .topBar {
   display: flex;
   justify-content: space-between;
@@ -25,16 +43,7 @@
   gap: 0.5rem;
 }
 
-.buttonNavigation {
-  padding: 0.5rem 1rem;
-  background-color: var(--color-primary);
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  min-width: 130px;
-}
-
+/* Styles for the add todo form */
 .addTodo {
   display: flex;
   justify-content: space-between;
@@ -68,9 +77,9 @@
 .todoList > ul {
   display: flex;
   flex-direction: column;
-    gap: 0.5rem;
+  gap: 0.5rem;
 }
- 
+
 .todoList > ul > li {
   display: flex;
   justify-content: space-between;
@@ -87,4 +96,39 @@
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+/* Error Section Styles */
+.errorSection {
+  display: grid;
+}
+
+.errorButtonsSection {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.errorBtn {
+  flex: 1;
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  margin: 0.5rem 1rem;
+  max-width: 250px;
+}
+
+.errorBtn:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.errorMessage {
+  color: red;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  padding: 1rem;
+  background-color: var(--bg-light);
 }

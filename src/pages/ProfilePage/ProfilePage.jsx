@@ -3,7 +3,7 @@ import { useAuth } from "../../contexts/AuthContext";
 import styles from "./style.module.css";
 
 function ProfilePage() {
-  const { token, email } = useAuth();
+  const { token, email, clearAuth } = useAuth();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [todoStats, setTodoStats] = useState(null);
@@ -25,7 +25,8 @@ function ProfilePage() {
         const response = await fetch("/api/tasks", options);
 
         if (response.status === 401) {
-          throw new Error("Unauthorized");
+          clearAuth();
+          return;
         }
 
         if (!response.ok) {

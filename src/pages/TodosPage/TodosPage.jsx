@@ -15,9 +15,10 @@ import { useAuth } from "@/contexts/AuthContext.jsx";
 import { useSearchParams } from "react-router";
 import StatusFilter from "../../shared/StatusFilter.jsx";
 import styles from "./style.module.css";
+import { DEFAULT_PAGE_LIMIT } from "@/utils/constants";
 
 function TodosPage() {
-  const { token } = useAuth();
+  const { token, clearAuth } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const [state, dispatch] = useReducer(todoReducer, initialTodoState);
   const {
@@ -29,18 +30,32 @@ function TodosPage() {
     filterTerm,
     filterError,
     dataVersion,
+    pagination,
   } = state;
-
+  const { hasNext, hasPrev, pages, total } = pagination;
   const debouncedFilterTerm = useDebounce(filterTerm, 300);
 
   // Get status filter from URL, default to 'all'
-  const statusFilter = searchParams.get("status") || "all"; // Add this line
-  const pageParam = parseInt(searchParams.get("page") ?? "0", 10);
-  const limitParam = parseInt(searchParams.get("limit") ?? "99", 10);
+  const statusFilter = searchParams.get("status") || "all";
+  const pageParam = parseInt(searchParams.get("page") ?? "1", 10);
+  const limitParam = parseInt(
+    searchParams.get("limit") ?? String(DEFAULT_PAGE_LIMIT),
+    10,
+  );
   const page = Number.isFinite(pageParam) && pageParam >= 0 ? pageParam : 0;
-  const limit = Number.isFinite(limitParam) && limitParam > 0 ? limitParam : 99;
+  const limit =
+    Number.isFinite(limitParam) && limitParam > 0
+      ? limitParam
+      : DEFAULT_PAGE_LIMIT;
 
   useEffect(() => {
+    const controller = new AbortController();
+
+    console.log(`page: ${page}`);
+    console.log(`limit: ${limit}`);
+    console.log(`sortBy: ${sortBy}`);
+    console.log(`sortDirection: ${sortDirection}`);
+
     async function fetchTodos() {
       const params = new URLSearchParams({
         page: String(page),
@@ -51,6 +66,9 @@ function TodosPage() {
       if (debouncedFilterTerm) {
         params.set("find", debouncedFilterTerm);
       }
+      if (statusFilter != "all") {
+        params.set("status", statusFilter);
+      }
 
       dispatch({ type: TODO_ACTIONS.FETCH_START });
 
@@ -59,10 +77,12 @@ function TodosPage() {
           method: "GET",
           headers: { "X-CSRF-TOKEN": token },
           credentials: "include",
+          signal: controller.signal,
         });
 
         if (response.status === 401) {
-          throw new Error("unauthorized");
+          clearAuth();
+          return;
         }
         if (!response.ok) {
           throw new Error(`Could not load todos (${response.status})`);
@@ -70,13 +90,16 @@ function TodosPage() {
         const data = await response.json();
         dispatch({
           type: TODO_ACTIONS.FETCH_SUCCESS,
-          payload: { todos: data.tasks },
+          payload: { todos: data.tasks, pagination: data.pagination },
         });
       } catch (err) {
+        if (err.name === "AbortError") return;
+
         const isFilterError =
           !!debouncedFilterTerm ||
           sortBy !== "createdAt" ||
           sortDirection !== "desc";
+
         dispatch({
           type: TODO_ACTIONS.FETCH_ERROR,
           payload: {
@@ -92,7 +115,18 @@ function TodosPage() {
     if (token) {
       fetchTodos();
     }
-  }, [token, page, limit, sortBy, sortDirection, debouncedFilterTerm]);
+
+    return () => controller.abort();
+  }, [
+    token,
+    page,
+    limit,
+    sortBy,
+    sortDirection,
+    debouncedFilterTerm,
+    statusFilter,
+    clearAuth,
+  ]);
 
   async function addTodo(title) {
     if (!isValidTodoTitle(title)) return;
@@ -183,6 +217,7 @@ function TodosPage() {
     }
   }
   const handleFilterChange = (newTerm) => {
+    resetPage();
     dispatch({
       type: TODO_ACTIONS.SET_FILTER,
       payload: {
@@ -207,6 +242,7 @@ function TodosPage() {
     dispatch({ type: TODO_ACTIONS.CLEAR_FILTER_ERROR });
   }
   function handleSortByChange(newSortBy) {
+    resetPage();
     dispatch({
       type: TODO_ACTIONS.SET_SORT,
       payload: {
@@ -217,6 +253,7 @@ function TodosPage() {
   }
 
   function handleSortDirectionChange(newSortDirection) {
+    resetPage();
     dispatch({
       type: TODO_ACTIONS.SET_SORT,
       payload: {
@@ -224,6 +261,12 @@ function TodosPage() {
         sortDirection: newSortDirection,
       },
     });
+  }
+
+  function resetPage() {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set("page", "0");
+    setSearchParams(nextParams);
   }
 
   const handlePageChange = (nextPage) => {
@@ -237,20 +280,32 @@ function TodosPage() {
   return (
     <div>
       {error && (
-        <div className={styles.errorMessage}>
-          <p>{error}</p>
-          <button onClick={handleClearError}>Clear Error</button>
+        <div className={styles.errorSection}>
+          <p className={styles.errorMessage}>{error}</p>
+          <button className={styles.errorBtn} onClick={handleClearError}>
+            Clear Error
+          </button>
         </div>
       )}
       {filterError && (
-        <div>
-          <p>{filterError}</p>
-          <button type="button" onClick={handleResetFilters}>
-            Reset Filters
-          </button>
-          <button type="button" onClick={handleClearFilterError}>
-            Clear Filter Error
-          </button>
+        <div className={styles.errorSection}>
+          <p className={styles.errorMessage}>{filterError}</p>
+          <div className={styles.ErrorButtonsSection}>
+            <button
+              className={styles.errorBtn}
+              type="button"
+              onClick={handleResetFilters}
+            >
+              Reset Filters
+            </button>
+            <button
+              className={styles.errorBtn}
+              type="button"
+              onClick={handleClearFilterError}
+            >
+              Clear Filter Error
+            </button>
+          </div>
         </div>
       )}
       {isTodoListLoading && <p>Loading todos…</p>}
@@ -278,20 +333,25 @@ function TodosPage() {
           statusFilter={statusFilter}
         />
       </div>
+
+      {/* Pagination section */}
       <div className={styles.pageNavigation}>
         <button
           type="button"
           className={styles.buttonNavigation}
           onClick={() => handlePageChange(page - 1)}
-          disabled={page === 0}
+          disabled={isTodoListLoading || !hasPrev}
         >
           Previous
         </button>
-        <span>Page {page + 1}</span>
+        <span>
+          Page {page} of {pages}{" "}
+        </span>
         <button
           type="button"
           className={styles.buttonNavigation}
           onClick={() => handlePageChange(page + 1)}
+          disabled={isTodoListLoading || !hasNext}
         >
           Next
         </button>
