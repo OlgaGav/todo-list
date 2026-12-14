@@ -35,6 +35,7 @@ export const initialTodoState = {
   sortDirection: "desc",
   filterTerm: "",
   dataVersion: 0,
+  pagination: {hasNext: false, hasPrev: false, page: 1, total: 0}
 };
 
 function replaceTodo(todoList, id, newTodo) {
@@ -54,6 +55,7 @@ export function todoReducer(state, action) {
       return {
         ...state,
         todoList: action.payload.todos,
+        pagination: action.payload.pagination,
         isTodoListLoading: false,
         error: "",
         filterError: "",

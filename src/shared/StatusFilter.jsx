@@ -1,4 +1,5 @@
 import { useSearchParams } from 'react-router';
+import { DEFAULT_PAGE_LIMIT } from "@/utils/constants";
 
 function StatusFilter() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -15,9 +16,9 @@ function StatusFilter() {
     }
 
     // Reset pagination when filter changes
-    nextParams.set('page', '0');
+    nextParams.set('page', '1');
     if (!nextParams.get('limit')) {
-      nextParams.set('limit', '99');
+      nextParams.set('limit', DEFAULT_PAGE_LIMIT);
     }
 
     setSearchParams(nextParams);
