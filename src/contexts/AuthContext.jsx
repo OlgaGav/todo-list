@@ -1,7 +1,24 @@
-import { createContext, useContext, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+} from "react";
 
 // Create the context
 const AuthContext = createContext();
+
+// Variable to session storage
+const STORAGE_KEY = "auth";
+
+function loadAuth() {
+  try {
+    return JSON.parse(sessionStorage.getItem(STORAGE_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
 
 // Custom hook with error checking
 export function useAuth() {
@@ -14,8 +31,18 @@ export function useAuth() {
 
 export function AuthProvider({ children }) {
   // State for authentication
-  const [email, setEmail] = useState("");
-  const [token, setToken] = useState("");
+  const saved = loadAuth();
+  const [email, setEmail] = useState(saved.email || "");
+  const [token, setToken] = useState(saved.token || "");
+
+  // keep storage in sync with state
+  useEffect(() => {
+    if (token) {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ email, token }));
+    } else {
+      sessionStorage.removeItem(STORAGE_KEY);
+    }
+  }, [email, token]);
 
   const login = async (userEmail, password) => {
     try {
@@ -77,6 +104,11 @@ export function AuthProvider({ children }) {
     }
   };
 
+  const clearAuth = useCallback(() => {
+    setEmail("");
+    setToken("");
+  });
+
   // Context value object
   const value = {
     email,
@@ -84,6 +116,7 @@ export function AuthProvider({ children }) {
     isAuthenticated: !!token,
     login,
     logout,
+    clearAuth,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
