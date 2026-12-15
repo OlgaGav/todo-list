@@ -8,3 +8,10 @@
 .title {
   cursor: pointer;
 }
+
+@media (max-width: 800px) {
+  .title {
+    flex: 1;
+    overflow-wrap: anywhere;
+  }
+}
