@@ -111,7 +111,7 @@ This project is licensed under the MIT License. See the [LICENSE](./LICENSE) fil
 **Olga Gavrushenko**
 
 - GitHub: [@OlgaGav](https://github.com/OlgaGav)
-- LinkedIn: [in/olga-gavrushenk](https://www.linkedin.com/in/olga-gavrushenko/)
+- LinkedIn: [in/olga-gavrushenko](https://www.linkedin.com/in/olga-gavrushenko/)
 - Email: olga.gavrushenko@gmail.com
 
 Feedback and suggestions are welcome — feel free to open an issue in this repository.
