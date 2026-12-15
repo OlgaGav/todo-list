@@ -22,3 +22,10 @@
   color: var(--color-primary-dark);
 }
  
+
+/* media at 800 px */
+@media (max-width: 800px) {
+  .navStyle {
+    padding: 0;
+  }
+}
