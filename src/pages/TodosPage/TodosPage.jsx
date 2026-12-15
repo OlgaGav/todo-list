@@ -43,7 +43,7 @@ function TodosPage() {
     searchParams.get("limit") ?? String(DEFAULT_PAGE_LIMIT),
     10,
   );
-  const page = Number.isFinite(pageParam) && pageParam >= 0 ? pageParam : 0;
+  const page = Number.isFinite(pageParam) && pageParam >= 1 ? pageParam : 1;
   const limit =
     Number.isFinite(limitParam) && limitParam > 0
       ? limitParam
@@ -264,12 +264,12 @@ function TodosPage() {
 
   function resetPage() {
     const nextParams = new URLSearchParams(searchParams);
-    nextParams.set("page", "0");
+    nextParams.set("page", "1");
     setSearchParams(nextParams);
   }
 
   const handlePageChange = (nextPage) => {
-    const safePage = Math.max(0, nextPage);
+    const safePage = Math.max(1, nextPage);
     const nextParams = new URLSearchParams(searchParams);
     nextParams.set("page", String(safePage));
     nextParams.set("limit", String(limit));

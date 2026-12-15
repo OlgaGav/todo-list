@@ -35,7 +35,7 @@ export const initialTodoState = {
   sortDirection: "desc",
   filterTerm: "",
   dataVersion: 0,
-  pagination: {hasNext: false, hasPrev: false, page: 1, total: 0}
+  pagination: { hasNext: false, hasPrev: false, page: 1, pages: 0, total: 0 },
 };
 
 function replaceTodo(todoList, id, newTodo) {
