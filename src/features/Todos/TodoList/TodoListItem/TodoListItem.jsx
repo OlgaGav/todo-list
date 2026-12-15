@@ -2,6 +2,7 @@ import TextInputWithLabel from "@/shared/TextInputWithLabel";
 import { useEditableTitle } from "@/hooks/useEditableTitle";
 import { isValidTodoTitle } from "@/utils/todoValidation";
 import styles from "./style.module.css";
+import { TODO_TITLE_MAX_LENGTH } from "@/utils/constants";
 
 function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
   const {
@@ -30,7 +31,11 @@ function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
       <form onSubmit={handleUpdate} className={styles.item}>
         {isEditing ? (
           <>
-            <TextInputWithLabel value={workingTitle} onChange={handleEdit} />
+            <TextInputWithLabel
+              value={workingTitle}
+              onChange={handleEdit}
+              maxLength={TODO_TITLE_MAX_LENGTH}
+            />
             <button type="button" onClick={cancelEdit}>
               Cancel
             </button>
