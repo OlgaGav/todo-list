@@ -10,6 +10,18 @@
 }
 
 @media (max-width: 800px) {
+  .item {
+    flex-wrap: wrap;
+  }
+
+  .item > div {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .item > button {
+    flex: 1;
+  }
+
   .title {
     flex: 1;
     overflow-wrap: anywhere;
