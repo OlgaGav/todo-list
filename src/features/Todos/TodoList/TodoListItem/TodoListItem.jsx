@@ -57,7 +57,7 @@ function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
               role="button"
               tabIndex={0}
               onClick={startEditing}
-              clssName={styles.title}
+              className={styles.title}
               onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") {
                   event.preventDefault();

@@ -16,6 +16,7 @@ import { useSearchParams } from "react-router";
 import StatusFilter from "../../shared/StatusFilter.jsx";
 import styles from "./style.module.css";
 import { DEFAULT_PAGE_LIMIT } from "@/utils/constants";
+import { sanitizeText } from "@/utils/sanitize";
 
 function TodosPage() {
   const { token, clearAuth } = useAuth();
@@ -32,7 +33,7 @@ function TodosPage() {
     dataVersion,
     pagination,
   } = state;
-  const { hasNext, hasPrev, pages, total } = pagination;
+  const { hasNext, hasPrev, pages } = pagination;
   const debouncedFilterTerm = useDebounce(filterTerm, 300);
 
   // Get status filter from URL, default to 'all'
@@ -50,11 +51,6 @@ function TodosPage() {
 
   useEffect(() => {
     const controller = new AbortController();
-
-    console.log(`page: ${page}`);
-    console.log(`limit: ${limit}`);
-    console.log(`sortBy: ${sortBy}`);
-    console.log(`sortDirection: ${sortDirection}`);
 
     async function fetchTodos() {
       const params = new URLSearchParams({
@@ -128,11 +124,11 @@ function TodosPage() {
     clearAuth,
   ]);
 
-  async function addTodo(title) {
+  async function addTodo(rawTitle) {
+    const title = sanitizeText(rawTitle);
     if (!isValidTodoTitle(title)) return;
     const newTodo = { id: Date.now(), title, isCompleted: false };
     dispatch({ type: TODO_ACTIONS.ADD_TODO_START, payload: newTodo });
-    // setTodoList((previous) => [newTodo, ...previous]);
     try {
       const response = await fetch("/api/tasks", {
         method: "POST",
@@ -163,6 +159,9 @@ function TodosPage() {
   }
 
   async function updateTodo(editedTodo) {
+    const title = sanitizeText(editedTodo.title);
+    if (!isValidTodoTitle(title)) return;
+    editedTodo = { ...editedTodo, title };
     const originalTodo = todoList.find((todo) => todo.id === editedTodo.id);
     dispatch({
       type: TODO_ACTIONS.UPDATE_TODO_START,
