@@ -49,7 +49,7 @@ function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
           </>
         ) : (
           <>
-            <label>
+            <label className={styles.checkboxLabel}>
               <input
                 type="checkbox"
                 id={`checkbox${todo.id}`}

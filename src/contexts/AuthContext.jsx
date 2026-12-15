@@ -107,7 +107,7 @@ export function AuthProvider({ children }) {
   const clearAuth = useCallback(() => {
     setEmail("");
     setToken("");
-  });
+  }, []);
 
   // Context value object
   const value = {
