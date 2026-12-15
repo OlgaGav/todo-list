@@ -1,3 +1,5 @@
+import { SEARCH_TODO_MAX_LENGTH } from "@/utils/constants";
+
 function FilterInput({ filterTerm, onFilterChange }) {
   return (
     <div>
@@ -7,6 +9,7 @@ function FilterInput({ filterTerm, onFilterChange }) {
         type="text"
         value={filterTerm}
         placeholder="Search by title..."
+        maxLength={SEARCH_TODO_MAX_LENGTH}
         onChange={(e) => onFilterChange(e.target.value)}
       ></input>
     </div>

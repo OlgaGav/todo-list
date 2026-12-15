@@ -1,1 +1,5 @@
 export const DEFAULT_PAGE_LIMIT = 5;
+export const TODO_TITLE_MAX_LENGTH=254;
+export const EMAIL_MAX_LENGTH=254;
+export const PASSWORD_MAX_LENGTH=128;
+export const SEARCH_TODO_MAX_LENGTH=100;
