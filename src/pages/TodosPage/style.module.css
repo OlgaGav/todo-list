@@ -15,6 +15,7 @@
   border-radius: 4px;
   cursor: pointer;
   min-width: 130px;
+  transition: background-color 0.3s ease;
 }
 
 .buttonNavigation:hover {
@@ -110,6 +111,7 @@
   padding: 0.5rem 1rem;
   margin: 0.5rem 1rem;
   max-width: 250px;
+  transition: background-color 0.3s ease;
 }
 
 .errorBtn:hover {
