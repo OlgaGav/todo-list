@@ -22,7 +22,7 @@ function ProfilePage() {
           credentials: "include",
         };
 
-        const response = await fetch("/api/tasks", options);
+        const response = await fetch("/api/tasks?page=1&limit=99", options);
 
         if (response.status === 401) {
           clearAuth();
@@ -36,7 +36,8 @@ function ProfilePage() {
         const todos = await response.json();
 
         // Calculate statistics
-        const total = todos.tasks.length;
+        const total = todos.pagination.total;
+        console.log(todos.tasks)
         const completed = todos.tasks.filter((todo) => todo.isCompleted).length;
         const active = total - completed;
         const completionPercent = total
@@ -52,7 +53,7 @@ function ProfilePage() {
     }
 
     fetchTodoStats();
-  }, [token]);
+  }, [token, clearAuth]);
 
   return (
     <section>
